@@ -1,0 +1,386 @@
+<div class="formulario-container">
+  <h2 mat-dialog-title class="titulo-formulario">
+    <mat-icon>{{ isEdit ? 'edit' : 'person_add' }}</mat-icon>
+    {{ isEdit ? 'Editar Candidato' : 'Novo Candidato' }}
+  </h2>
+
+  <mat-dialog-content>
+    <!-- Mensagem de Erro -->
+    <div *ngIf="erro" class="mensagem-erro">
+      <mat-icon>error</mat-icon>
+      <span>{{ erro }}</span>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="aoSubmeter()">
+      <!-- Abas de Seções -->
+      <mat-tab-group class="abas-formulario">
+        <!-- Aba: Dados Pessoais -->
+        <mat-tab label="Dados Pessoais" [disabled]="carregando">
+          <ng-template mat-tab-label>
+            <mat-icon class="icon-aba">person</mat-icon>
+            <span>Dados Pessoais</span>
+          </ng-template>
+
+          <div class="conteudo-aba">
+            <div class="grid-formulario">
+              <!-- Nome -->
+              <mat-form-field appearance="outline" class="campo-completo">
+                <mat-label>Nome Completo</mat-label>
+                <input
+                  matInput
+                  formControlName="nome"
+                  maxlength="100"
+                  placeholder="Digite o nome completo"
+                  required
+                />
+                <mat-hint align="end">{{ form.get('nome')?.value?.length || 0 }}/100</mat-hint>
+                <mat-error *ngIf="temErro('nome')">{{ obterErroDosCampo('nome') }}</mat-error>
+              </mat-form-field>
+
+              <!-- CPF -->
+              <mat-form-field appearance="outline">
+                <mat-label>CPF</mat-label>
+                <input
+                  matInput
+                  formControlName="cpf"
+                  [mask]="obterMascara('cpf')"
+                  placeholder="000.000.000-00"
+                  maxlength="14"
+                  required
+                />
+                <mat-icon matSuffix [class.valido]="form.get('cpf')?.valid && form.get('cpf')?.value">
+                  {{ form.get('cpf')?.valid && form.get('cpf')?.value ? 'check_circle' : 'info' }}
+                </mat-icon>
+                <mat-error *ngIf="temErro('cpf')">{{ obterErroDosCampo('cpf') }}</mat-error>
+              </mat-form-field>
+
+              <!-- RG -->
+              <mat-form-field appearance="outline">
+                <mat-label>RG</mat-label>
+                <input
+                  matInput
+                  formControlName="rg"
+                  maxlength="15"
+                  placeholder="00.000.000-0"
+                  required
+                />
+                <mat-error *ngIf="temErro('rg')">{{ obterErroDosCampo('rg') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Data de Nascimento -->
+              <mat-form-field appearance="outline">
+                <mat-label>Data de Nascimento</mat-label>
+                <input
+                  matInput
+                  [matDatepicker]="picker"
+                  formControlName="dataNasc"
+                  required
+                />
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="temErro('dataNasc')">{{ obterErroDosCampo('dataNasc') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Gênero -->
+              <mat-form-field appearance="outline">
+                <mat-label>Gênero</mat-label>
+                <mat-select formControlName="sexo" required>
+                  <mat-option *ngFor="let genero of generos" [value]="genero">
+                    {{ genero }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="temErro('sexo')">{{ obterErroDosCampo('sexo') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Tipo Sanguíneo -->
+              <mat-form-field appearance="outline">
+                <mat-label>Tipo Sanguíneo</mat-label>
+                <mat-select formControlName="tipoSanguineo" required>
+                  <mat-option *ngFor="let tipo of tiposSanguineos" [value]="tipo">
+                    {{ tipo }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="temErro('tipoSanguineo')">{{ obterErroDosCampo('tipoSanguineo') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Mãe -->
+              <mat-form-field appearance="outline" class="campo-completo">
+                <mat-label>Nome da Mãe</mat-label>
+                <input
+                  matInput
+                  formControlName="mae"
+                  maxlength="100"
+                  placeholder="Digite o nome da mãe"
+                  required
+                />
+                <mat-hint align="end">{{ form.get('mae')?.value?.length || 0 }}/100</mat-hint>
+                <mat-error *ngIf="temErro('mae')">{{ obterErroDosCampo('mae') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Pai -->
+              <mat-form-field appearance="outline" class="campo-completo">
+                <mat-label>Nome do Pai</mat-label>
+                <input
+                  matInput
+                  formControlName="pai"
+                  maxlength="100"
+                  placeholder="Digite o nome do pai"
+                  required
+                />
+                <mat-hint align="end">{{ form.get('pai')?.value?.length || 0 }}/100</mat-hint>
+                <mat-error *ngIf="temErro('pai')">{{ obterErroDosCampo('pai') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Email -->
+              <mat-form-field appearance="outline" class="campo-completo">
+                <mat-label>Email</mat-label>
+                <input
+                  matInput
+                  type="email"
+                  formControlName="email"
+                  maxlength="100"
+                  placeholder="seu.email@exemplo.com"
+                  required
+                />
+                <mat-icon matSuffix [class.valido]="form.get('email')?.valid && form.get('email')?.value">
+                  {{ form.get('email')?.valid && form.get('email')?.value ? 'mail' : 'info' }}
+                </mat-icon>
+                <mat-error *ngIf="temErro('email')">{{ obterErroDosCampo('email') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </mat-tab>
+
+        <!-- Aba: Endereço -->
+        <mat-tab label="Endereço" [disabled]="carregando">
+          <ng-template mat-tab-label>
+            <mat-icon class="icon-aba">location_on</mat-icon>
+            <span>Endereço</span>
+          </ng-template>
+
+          <div class="conteudo-aba">
+            <div class="grid-formulario">
+              <!-- CEP -->
+              <mat-form-field appearance="outline">
+                <mat-label>CEP</mat-label>
+                <input
+                  matInput
+                  formControlName="cep"
+                  [mask]="obterMascara('cep')"
+                  placeholder="00000-000"
+                  maxlength="9"
+                  required
+                />
+                <mat-icon matSuffix [class.valido]="form.get('cep')?.valid && form.get('cep')?.value">
+                  {{ form.get('cep')?.valid && form.get('cep')?.value ? 'check_circle' : 'info' }}
+                </mat-icon>
+                <mat-error *ngIf="temErro('cep')">{{ obterErroDosCampo('cep') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Endereço -->
+              <mat-form-field appearance="outline" class="campo-completo">
+                <mat-label>Rua/Avenida</mat-label>
+                <input
+                  matInput
+                  formControlName="endereco"
+                  maxlength="100"
+                  placeholder="Digite o endereço"
+                  required
+                />
+                <mat-hint align="end">{{ form.get('endereco')?.value?.length || 0 }}/100</mat-hint>
+                <mat-error *ngIf="temErro('endereco')">{{ obterErroDosCampo('endereco') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Número -->
+              <mat-form-field appearance="outline">
+                <mat-label>Número</mat-label>
+                <input
+                  matInput
+                  formControlName="numero"
+                  maxlength="10"
+                  placeholder="Ex: 123"
+                  required
+                />
+                <mat-error *ngIf="temErro('numero')">{{ obterErroDosCampo('numero') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Bairro -->
+              <mat-form-field appearance="outline">
+                <mat-label>Bairro</mat-label>
+                <input
+                  matInput
+                  formControlName="bairro"
+                  maxlength="50"
+                  placeholder="Digite o bairro"
+                  required
+                />
+                <mat-hint align="end">{{ form.get('bairro')?.value?.length || 0 }}/50</mat-hint>
+                <mat-error *ngIf="temErro('bairro')">{{ obterErroDosCampo('bairro') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Cidade -->
+              <mat-form-field appearance="outline">
+                <mat-label>Cidade</mat-label>
+                <input
+                  matInput
+                  formControlName="cidade"
+                  maxlength="50"
+                  placeholder="Digite a cidade"
+                  required
+                />
+                <mat-hint align="end">{{ form.get('cidade')?.value?.length || 0 }}/50</mat-hint>
+                <mat-error *ngIf="temErro('cidade')">{{ obterErroDosCampo('cidade') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Estado -->
+              <mat-form-field appearance="outline">
+                <mat-label>Estado</mat-label>
+                <mat-select formControlName="estado" required>
+                  <mat-option *ngFor="let estado of estados" [value]="estado">
+                    {{ estado }}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="temErro('estado')">{{ obterErroDosCampo('estado') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </mat-tab>
+
+        <!-- Aba: Contato -->
+        <mat-tab label="Contato" [disabled]="carregando">
+          <ng-template mat-tab-label>
+            <mat-icon class="icon-aba">phone</mat-icon>
+            <span>Contato</span>
+          </ng-template>
+
+          <div class="conteudo-aba">
+            <div class="grid-formulario">
+              <!-- Telefone Fixo -->
+              <mat-form-field appearance="outline">
+                <mat-label>Telefone Fixo</mat-label>
+                <input
+                  matInput
+                  formControlName="telefoneFixo"
+                  [mask]="obterMascara('telefoneFixo')"
+                  placeholder="(00) 0000-0000"
+                  maxlength="14"
+                />
+                <mat-error *ngIf="temErro('telefoneFixo')">{{ obterErroDosCampo('telefoneFixo') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Celular -->
+              <mat-form-field appearance="outline">
+                <mat-label>Celular</mat-label>
+                <input
+                  matInput
+                  formControlName="celular"
+                  [mask]="obterMascara('celular')"
+                  placeholder="(00) 90000-0000"
+                  maxlength="15"
+                  required
+                />
+                <mat-icon matSuffix [class.valido]="form.get('celular')?.valid && form.get('celular')?.value">
+                  {{ form.get('celular')?.valid && form.get('celular')?.value ? 'check_circle' : 'info' }}
+                </mat-icon>
+                <mat-error *ngIf="temErro('celular')">{{ obterErroDosCampo('celular') }}</mat-error>
+              </mat-form-field>
+            </div>
+          </div>
+        </mat-tab>
+
+        <!-- Aba: Dados Físicos -->
+        <mat-tab label="Dados Físicos" [disabled]="carregando">
+          <ng-template mat-tab-label>
+            <mat-icon class="icon-aba">fitness_center</mat-icon>
+            <span>Dados Físicos</span>
+          </ng-template>
+
+          <div class="conteudo-aba">
+            <div class="grid-formulario">
+              <!-- Altura -->
+              <mat-form-field appearance="outline">
+                <mat-label>Altura (metros)</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  step="0.01"
+                  min="0.5"
+                  max="2.5"
+                  formControlName="altura"
+                  placeholder="1.75"
+                  required
+                />
+                <mat-hint>Ex: 1.75 (entre 0.50 e 2.50)</mat-hint>
+                <mat-error *ngIf="temErro('altura')">{{ obterErroDosCampo('altura') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Peso -->
+              <mat-form-field appearance="outline">
+                <mat-label>Peso (quilogramas)</mat-label>
+                <input
+                  matInput
+                  type="number"
+                  step="0.1"
+                  min="20"
+                  max="300"
+                  formControlName="peso"
+                  placeholder="70.5"
+                  required
+                />
+                <mat-hint>Ex: 70.5 (entre 20 e 300)</mat-hint>
+                <mat-error *ngIf="temErro('peso')">{{ obterErroDosCampo('peso') }}</mat-error>
+              </mat-form-field>
+
+              <!-- Card de Informações Calculadas -->
+              <mat-card class="card-info-imc" *ngIf="form.get('altura')?.value && form.get('peso')?.value">
+                <mat-card-header>
+                  <mat-card-title>Informações Calculadas</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                  <div class="info-grid">
+                    <div class="info-item">
+                      <span class="label">IMC:</span>
+                      <span class="valor" [class.obeso]="maskService.isObese(Number.parseFloat(calcularIMC()))">
+                        {{ calcularIMC() }}
+                      </span>
+                    </div>
+                    <div class="info-item">
+                      <span class="label">Classificação:</span>
+                      <span class="valor">{{ classificarIMC() }}</span>
+                    </div>
+                    <div class="info-item">
+                      <span class="label">Idade:</span>
+                      <span class="valor">{{ obterIdade() }} anos</span>
+                    </div>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </form>
+  </mat-dialog-content>
+
+  <!-- Rodapé com Ações -->
+  <mat-dialog-actions align="end" class="acoes-formulario">
+    <button
+      mat-button
+      (click)="aoCancelar()"
+      [disabled]="carregando"
+    >
+      Cancelar
+    </button>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="aoSubmeter()"
+      [disabled]="carregando || form.invalid"
+      class="botao-enviar"
+    >
+      <mat-icon *ngIf="!carregando">{{ isEdit ? 'save' : 'add' }}</mat-icon>
+      <mat-spinner *ngIf="carregando" diameter="20"></mat-spinner>
+      {{ isEdit ? 'Atualizar' : 'Criar' }}
+    </button>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: blood-bank-system
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/blood_bank?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        use_sql_comments: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+logging:
+  level:
+    root: INFO
+    com.wktechnology.bloodbank: DEBUG
+    org.springframework.web: DEBUG
+    org.hibernate.SQL: DEBUG

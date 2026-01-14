@@ -1,0 +1,296 @@
+.formulario-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 90vh;
+
+  .titulo-formulario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+      color: #1976d2;
+    }
+  }
+
+  .mensagem-erro {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    background: #ffebee;
+    border: 1px solid #ef5350;
+    border-radius: 4px;
+    color: #c62828;
+    font-size: 14px;
+
+    mat-icon {
+      flex-shrink: 0;
+    }
+  }
+}
+
+mat-dialog-content {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+
+  .abas-formulario {
+    ::ng-deep {
+      .mat-mdc-tab-labels {
+        background-color: #f5f5f5;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .mat-mdc-tab-label {
+        min-width: 140px !important;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .icon-aba {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+        }
+      }
+
+      .mat-mdc-tab-body-wrapper {
+        padding-top: 24px;
+      }
+    }
+  }
+
+  .conteudo-aba {
+    padding: 0 16px 24px 16px;
+  }
+
+  .grid-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+
+    mat-form-field {
+      width: 100%;
+
+      &.campo-completo {
+        grid-column: span 2;
+
+        @media (max-width: 768px) {
+          grid-column: span 1;
+        }
+      }
+    }
+
+    mat-select {
+      width: 100%;
+    }
+  }
+
+  .card-info-imc {
+    grid-column: span 2;
+    margin-top: 16px;
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+
+    @media (max-width: 768px) {
+      grid-column: span 1;
+    }
+
+    mat-card-header {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #bbdefb;
+
+      mat-card-title {
+        font-size: 16px;
+        margin: 0;
+        color: #1565c0;
+      }
+    }
+
+    mat-card-content {
+      padding: 0;
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+
+        @media (max-width: 768px) {
+          grid-template-columns: 1fr;
+        }
+
+        .info-item {
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+
+          .label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          }
+
+          .valor {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1565c0;
+
+            &.obeso {
+              color: #d32f2f;
+              font-weight: 800;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+mat-form-field {
+  ::ng-deep {
+    .mat-mdc-form-field-hint-wrapper {
+      padding: 0 0 4px 0;
+    }
+
+    .mat-mdc-form-field-hint {
+      font-size: 12px;
+      color: #999;
+    }
+
+    .mat-mdc-form-field-error {
+      font-size: 12px;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      padding-bottom: 0;
+    }
+  }
+
+  mat-icon[matSuffix] {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    cursor: default;
+    color: #999;
+    margin-right: 8px;
+
+    &.valido {
+      color: #4caf50;
+    }
+  }
+}
+
+mat-dialog-actions {
+  padding: 16px 24px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+
+  button {
+    min-width: 100px;
+
+    &.botao-enviar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+
+      mat-spinner {
+        display: inline-block;
+        margin-right: 0;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+}
+
+// Responsividade
+@media (max-width: 600px) {
+  mat-dialog-content {
+    padding: 16px;
+  }
+
+  mat-dialog-actions {
+    padding: 12px 16px;
+    flex-direction: column;
+
+    button {
+      width: 100%;
+    }
+  }
+}
+
+// Animações
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.formulario-container {
+  animation: slideIn 0.3s ease-out;
+}
+
+// Estados de validação
+mat-form-field {
+  &.ng-touched {
+    &.ng-invalid {
+      ::ng-deep {
+        .mat-mdc-form-field-focus-overlay {
+          background-color: rgba(244, 67, 54, 0.04);
+        }
+      }
+    }
+
+    &.ng-valid {
+      ::ng-deep {
+        .mat-mdc-form-field-focus-overlay {
+          background-color: rgba(76, 175, 80, 0.04);
+        }
+      }
+    }
+  }
+}
+
+.abas-formulario {
+  ::ng-deep {
+    // o corte normalmente acontece aqui dentro do tab
+    .mat-mdc-tab-body-content {
+      overflow: visible !important;
+    }
+
+    // e às vezes no wrapper também
+    .mat-mdc-tab-body-wrapper {
+      overflow: visible !important;
+    }
+  }
+}

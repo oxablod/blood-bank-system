@@ -1,0 +1,163 @@
+<div class="dashboard-container">
+  <h1>Dashboard - Análise de Doadores de Sangue</h1>
+
+  <div *ngIf="carregando" class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Carregando dados...</p>
+  </div>
+
+  <div *ngIf="erro" class="error-message">
+    <mat-icon>error</mat-icon>
+    <p>{{ erro }}</p>
+    <button mat-raised-button color="primary" (click)="carregarAnalise()">Tentar Novamente</button>
+  </div>
+
+  <div *ngIf="!carregando && !erro && analise" class="dashboard-content">
+    <!-- Cards de Resumo -->
+    <mat-grid-list cols="4" rowHeight="150px" gutterSize="16px" class="summary-grid">
+      <mat-grid-tile>
+        <mat-card class="summary-card">
+          <mat-card-content>
+            <div class="card-icon">
+              <mat-icon>people</mat-icon>
+            </div>
+            <div class="card-info">
+              <h3>Total de Candidatos</h3>
+              <p class="card-value">{{ obterTotalCandidatos() }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-card class="summary-card">
+          <mat-card-content>
+            <div class="card-icon">
+              <mat-icon>bloodtype</mat-icon>
+            </div>
+            <div class="card-info">
+              <h3>Possíveis Doadores</h3>
+              <p class="card-value">{{ obterTotalDoadores() }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-card class="summary-card">
+          <mat-card-content>
+            <div class="card-icon">
+              <mat-icon>location_on</mat-icon>
+            </div>
+            <div class="card-info">
+              <h3>Estado com Mais Candidatos</h3>
+              <p class="card-value">{{ obterEstadoComMaisCandidatos() }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-card class="summary-card">
+          <mat-card-content>
+            <div class="card-icon">
+              <mat-icon>favorite</mat-icon>
+            </div>
+            <div class="card-info">
+              <h3>Tipo Sanguíneo Comum</h3>
+              <p class="card-value">{{ obterTipoSanguineoMaisComum() }}</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+    </mat-grid-list>
+
+    <!-- Dados Detalhados -->
+    <div class="data-section">
+      <div class="data-column">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Candidatos por Estado</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="data-list">
+              <div *ngFor="let item of analise.candidatesByState | keyvalue" class="data-item">
+                <span class="label">{{ item.key }}</span>
+                <span class="value">{{ item.value }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="data-column">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Doadores Possíveis por Tipo Sanguíneo</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="data-list">
+              <div *ngFor="let item of analise.possibleDonorsByBloodType | keyvalue" class="data-item">
+                <span class="label">{{ item.key }}</span>
+                <span class="value">{{ item.value }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <div class="data-section">
+      <div class="data-column">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>IMC Médio por Faixa Etária</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="data-list">
+              <div *ngFor="let item of analise.averageBMIByAgeRange | keyvalue" class="data-item">
+                <span class="label">{{ item.key }}</span>
+                <span class="value">{{ item.value | number: '1.2-2' }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+
+      <div class="data-column">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Idade Média por Tipo Sanguíneo</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="data-list">
+              <div *ngFor="let item of analise.averageAgeByBloodType | keyvalue" class="data-item">
+                <span class="label">{{ item.key }}</span>
+                <span class="value">{{ item.value | number: '1.1-1' }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Obesidade -->
+    <mat-card class="obesity-card">
+      <mat-card-header>
+        <mat-card-title>Percentual de Obesos por Gênero</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="obesity-data">
+          <div class="obesity-item">
+            <span class="label">Masculino</span>
+            <span class="value">{{ analise.obesePercentageMale | number: '1.2-2' }}%</span>
+          </div>
+          <div class="obesity-item">
+            <span class="label">Feminino</span>
+            <span class="value">{{ analise.obesePercentageFemale | number: '1.2-2' }}%</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

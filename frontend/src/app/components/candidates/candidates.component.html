@@ -1,0 +1,111 @@
+<div class="candidates-container">
+  <div class="header">
+    <h1>Gerenciamento de Candidatos</h1>
+    <button mat-raised-button color="primary" (click)="abrirFormulario()">
+      <mat-icon>add</mat-icon>
+      Novo Candidato
+    </button>
+  </div>
+
+  <div *ngIf="carregando" class="loading">
+    <mat-spinner></mat-spinner>
+    <p>Carregando candidatos...</p>
+  </div>
+
+  <div *ngIf="erro" class="error-message">
+    <mat-icon>error</mat-icon>
+    <p>{{ erro }}</p>
+    <button mat-raised-button color="primary" (click)="carregarCandidatos()">Tentar Novamente</button>
+  </div>
+
+  <div *ngIf="!carregando && !erro" class="content">
+    <div class="search-bar">
+      <mat-icon>search</mat-icon>
+      <input
+        matInput
+        placeholder="Buscar por nome, CPF, email ou estado..."
+        [(ngModel)]="termoBusca"
+        (input)="aoFazerBusca(termoBusca)"
+      />
+    </div>
+
+    <div class="table-wrapper">
+      <table mat-table [dataSource]="obterDadosPaginados()" matSort (matSortChange)="aoOrdenar($event)">
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
+          <td mat-cell *matCellDef="let element">{{ element.id }}</td>
+        </ng-container>
+
+        <!-- Nome Column -->
+        <ng-container matColumnDef="nome">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Nome</th>
+          <td mat-cell *matCellDef="let element">{{ element.nome }}</td>
+        </ng-container>
+
+        <!-- CPF Column -->
+        <ng-container matColumnDef="cpf">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>CPF</th>
+          <td mat-cell *matCellDef="let element">{{ element.cpf }}</td>
+        </ng-container>
+
+        <!-- Email Column -->
+        <ng-container matColumnDef="email">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+          <td mat-cell *matCellDef="let element">{{ element.email }}</td>
+        </ng-container>
+
+        <!-- Estado Column -->
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Estado</th>
+          <td mat-cell *matCellDef="let element">{{ element.estado }}</td>
+        </ng-container>
+
+        <!-- Tipo Sanguíneo Column -->
+        <ng-container matColumnDef="tipoSanguineo">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Tipo Sanguíneo</th>
+          <td mat-cell *matCellDef="let element" class="blood-type">
+            {{ element.tipoSanguineo }}
+          </td>
+        </ng-container>
+
+        <!-- Idade Column -->
+        <ng-container matColumnDef="idade">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>Idade</th>
+          <td mat-cell *matCellDef="let element">{{ obterIdade(element) }}</td>
+        </ng-container>
+
+        <!-- IMC Column -->
+        <ng-container matColumnDef="imc">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>IMC</th>
+          <td mat-cell *matCellDef="let element" [class.obese]="element.isObese">
+            {{ obterIMC(element) }}
+          </td>
+        </ng-container>
+
+        <!-- Ações Column -->
+        <ng-container matColumnDef="acoes">
+          <th mat-header-cell *matHeaderCellDef>Ações</th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="primary" (click)="editarCandidato(element)" matTooltip="Editar">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" (click)="deletarCandidato(element.id)" matTooltip="Deletar">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="colunasExibidas"></tr>
+        <tr mat-row *matRowDef="let row; columns: colunasExibidas;"></tr>
+      </table>
+    </div>
+
+    <mat-paginator
+      [length]="candidatosFiltrados.length"
+      [pageSize]="itensPorPagina"
+      [pageSizeOptions]="[5, 10, 25, 50]"
+      (page)="aoMudarPagina($event)"
+    ></mat-paginator>
+  </div>
+</div>

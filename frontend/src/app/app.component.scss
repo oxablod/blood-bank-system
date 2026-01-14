@@ -1,0 +1,243 @@
+// Variáveis de Cores
+$primary-color: #1976d2;
+$primary-dark: #1565c0;
+$accent-color: #ff4081;
+$background-color: #fafafa;
+$surface-color: #ffffff;
+$text-primary: #212121;
+$text-secondary: #757575;
+$divider-color: #e0e0e0;
+$hover-color: rgba(0, 0, 0, 0.04);
+
+// Estilos Globais
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  font-family: 'Roboto', sans-serif;
+}
+
+// Toolbar
+.app-toolbar {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 64px;
+  background: linear-gradient(135deg, $primary-color 0%, $primary-dark 100%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  z-index: 100;
+
+  .app-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 22px;
+    font-weight: 600;
+    color: $surface-color;
+    letter-spacing: 0.5px;
+
+    .logo-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+}
+
+// Animação Pulse
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+// Container Principal
+.sidenav-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+
+  // Sidenav
+  .sidenav {
+    width: 280px;
+    background: $surface-color;
+    border-right: 1px solid $divider-color;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+
+    mat-nav-list {
+      padding: 16px 0;
+
+      mat-list-item {
+        height: 56px;
+        margin: 4px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        color: $text-secondary;
+        font-weight: 500;
+
+        &:hover {
+          background: $hover-color;
+          color: $text-primary;
+
+          mat-icon {
+            transform: translateX(4px);
+          }
+        }
+
+        &.active {
+          background: rgba($primary-color, 0.12);
+          color: $primary-color;
+          font-weight: 600;
+
+          mat-icon {
+            color: $primary-color;
+          }
+        }
+
+        mat-icon {
+          margin-right: 16px;
+          font-size: 24px;
+          width: 24px;
+          height: 24px;
+          transition: all 0.3s ease;
+        }
+
+        span {
+          flex: 1;
+        }
+      }
+    }
+
+    // Seção de Informações (opcional)
+    .nav-section-title {
+      padding: 16px 24px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: $text-secondary;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  // Conteúdo Principal
+  mat-sidenav-content {
+    flex: 1;
+    overflow-y: auto;
+    background: $background-color;
+    padding: 24px;
+
+    // Scrollbar Customizado
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 4px;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.4);
+      }
+    }
+  }
+}
+
+// Responsividade para Tablets
+@media (max-width: 960px) {
+  .sidenav-container {
+    .sidenav {
+      width: 240px;
+    }
+  }
+}
+
+// Responsividade para Celulares
+@media (max-width: 600px) {
+  .app-toolbar {
+    padding: 0 16px;
+
+    .app-title {
+      gap: 12px;
+      font-size: 18px;
+
+      .logo-icon {
+        font-size: 28px;
+        width: 28px;
+        height: 28px;
+      }
+    }
+  }
+
+  .sidenav-container {
+    .sidenav {
+      width: 256px;
+    }
+
+    mat-sidenav-content {
+      padding: 16px;
+    }
+  }
+}
+
+// Tema Escuro (Opcional)
+@media (prefers-color-scheme: dark) {
+  .app-toolbar {
+    background: linear-gradient(135deg, #1565c0 0%, #0d47a1 100%);
+  }
+
+  .sidenav-container {
+    .sidenav {
+      background: #121212;
+      border-right-color: #2a2a2a;
+      color: #e0e0e0;
+
+      mat-nav-list mat-list-item {
+        color: #b0b0b0;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.08);
+          color: #e0e0e0;
+        }
+
+        &.active {
+          background: rgba(25, 118, 210, 0.2);
+          color: #64b5f6;
+        }
+      }
+    }
+
+    mat-sidenav-content {
+      background: #1e1e1e;
+    }
+  }
+}
+
+// Transições Suaves
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+// Acessibilidade
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
