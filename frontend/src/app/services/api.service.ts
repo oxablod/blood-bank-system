@@ -23,7 +23,7 @@ export interface Candidate {
   altura: number;
   peso: number;
   tipoSanguineo: string;
-  bmi?: number;
+  imc?: number;
   age?: number;
   isObese?: boolean;
   isEligibleToDonate?: boolean;
@@ -31,7 +31,7 @@ export interface Candidate {
 
 export interface AnalysisResponse {
   candidatesByState: { [key: string]: number };
-  averageBMIByAgeRange: { [key: string]: number };
+  averageIMCByAgeRange: { [key: string]: number };
   obesePercentageMale: number;
   obesePercentageFemale: number;
   averageAgeByBloodType: { [key: string]: number };
@@ -81,8 +81,8 @@ export class ApiService {
     return this.http.get<{ [key: string]: number }>(`${this.apiUrl}/analysis/candidates-by-state`);
   }
 
-  getAverageBMIByAge(): Observable<{ [key: string]: number }> {
-    return this.http.get<{ [key: string]: number }>(`${this.apiUrl}/analysis/average-bmi-by-age`);
+  getAverageIMCByAge(): Observable<{ [key: string]: number }> {
+    return this.http.get<{ [key: string]: number }>(`${this.apiUrl}/analysis/average-imc-by-age`);
   }
 
   getObesityByGender(): Observable<{ [key: string]: number }> {

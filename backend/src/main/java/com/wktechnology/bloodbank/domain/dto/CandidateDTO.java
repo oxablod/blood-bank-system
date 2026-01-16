@@ -37,7 +37,7 @@ public class CandidateDTO {
     private Double altura;
     private Double peso;
     private String tipoSanguineo;
-    private Double bmi;
+    private Double imc;
     private Integer age;
     private Boolean isObese;
     private Boolean isEligibleToDonate;

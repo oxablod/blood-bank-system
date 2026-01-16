@@ -52,7 +52,7 @@ export class MaskService {
    */
   isValidCPF(cpf: string): boolean {
     const cleanCPF = this.removeMask(cpf);
-    
+
     if (cleanCPF.length !== 11 || /^(\d)\1{10}$/.test(cleanCPF)) {
       return false;
     }
@@ -166,11 +166,11 @@ export class MaskService {
     const today = new Date();
     let age = today.getFullYear() - birth.getFullYear();
     const monthDiff = today.getMonth() - birth.getMonth();
-    
+
     if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
       age--;
     }
-    
+
     return age;
   }
 
@@ -180,31 +180,31 @@ export class MaskService {
    * @param altura Altura em metros
    * @returns IMC
    */
-  calculateBMI(peso: number, altura: number): number {
+  calculateIMC(peso: number, altura: number): number {
     if (altura <= 0) return 0;
     return peso / (altura * altura);
   }
 
   /**
    * Verifica se é obeso (IMC >= 30)
-   * @param bmi IMC
+   * @param imc IMC
    * @returns true se obeso
    */
-  isObese(bmi: number): boolean {
-    return bmi >= 30;
+  isObese(imc: number): boolean {
+    return imc >= 30;
   }
 
   /**
    * Classifica IMC
-   * @param bmi IMC
+   * @param imc IMC
    * @returns Classificação do IMC
    */
-  classifyBMI(bmi: number): string {
-    if (bmi < 18.5) return 'Abaixo do peso';
-    if (bmi < 25) return 'Peso normal';
-    if (bmi < 30) return 'Sobrepeso';
-    if (bmi < 35) return 'Obesidade grau I';
-    if (bmi < 40) return 'Obesidade grau II';
+  classifyIMC(imc: number): string {
+    if (imc < 18.5) return 'Abaixo do peso';
+    if (imc < 25) return 'Peso normal';
+    if (imc < 30) return 'Sobrepeso';
+    if (imc < 35) return 'Obesidade grau I';
+    if (imc < 40) return 'Obesidade grau II';
     return 'Obesidade grau III';
   }
 

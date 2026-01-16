@@ -298,7 +298,7 @@ export class CandidateFormComponent implements OnInit {
       return '-';
     }
 
-    const imc = this.maskService.calculateBMI(peso, altura);
+    const imc = this.maskService.calculateIMC(peso, altura);
     return imc.toFixed(2);
   }
 
@@ -313,8 +313,8 @@ export class CandidateFormComponent implements OnInit {
       return '-';
     }
 
-    const imc = this.maskService.calculateBMI(peso, altura);
-    return this.maskService.classifyBMI(imc);
+    const imc = this.maskService.calculateIMC(peso, altura);
+    return this.maskService.classifyIMC(imc);
   }
 
   /**

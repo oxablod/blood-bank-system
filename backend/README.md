@@ -105,7 +105,7 @@ Retorna contagem de candidatos por estado.
 ### IMC Médio por Faixa Etária
 
 ```
-GET /api/v1/analysis/average-bmi-by-age
+GET /api/v1/analysis/average-imc-by-age
 ```
 
 Retorna IMC médio agrupado por faixa etária (0-10, 11-20, etc).
@@ -149,7 +149,7 @@ DELETE /api/v1/candidates/{id}         # Deletar
 
 O projeto inclui **44 testes unitários** com cobertura completa:
 
-- **CandidateTest** (12 testes): Validação de cálculos de BMI, idade, elegibilidade
+- **CandidateTest** (12 testes): Validação de cálculos de IMC, idade, elegibilidade
 - **CandidateAnalysisServiceTest** (7 testes): Testes de análise de dados
 - **CandidateServiceTest** (10 testes): Testes de CRUD e conversão de DTOs
 - **AnalysisControllerTest** (6 testes): Testes dos endpoints de análise
@@ -197,8 +197,8 @@ mvn test jacoco:report
 
 ### Métodos Calculados
 
-- `calculateBMI()`: IMC = peso / (altura²)
-- `isObese()`: BMI > 30
+- `calculateIMC()`: IMC = peso / (altura²)
+- `isObese()`: IMC > 30
 - `calculateAge()`: Idade em anos
 - `isEligibleToDonate()`: Idade 16-69 e peso >= 50kg
 

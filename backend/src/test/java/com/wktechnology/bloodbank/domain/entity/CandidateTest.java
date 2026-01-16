@@ -43,45 +43,45 @@ class CandidateTest {
     }
 
     @Test
-    @DisplayName("Should calculate BMI correctly")
-    void testCalculateBMI() {
+    @DisplayName("Should calculate IMC correctly")
+    void testCalculateIMC() {
         // Given
         candidate.setAltura(1.80);
         candidate.setPeso(80.0);
 
         // When
-        Double bmi = candidate.calculateBMI();
+        Double imc = candidate.calculateIMC();
 
         // Then
-        assertEquals(24.69, Math.round(bmi * 100.0) / 100.0);
+        assertEquals(24.69, Math.round(imc * 100.0) / 100.0);
     }
 
     @Test
-    @DisplayName("Should return 0 BMI when height is null")
-    void testCalculateBMIWithNullHeight() {
+    @DisplayName("Should return 0 IMC when height is null")
+    void testCalculateIMCWithNullHeight() {
         // Given
         candidate.setAltura(null);
         candidate.setPeso(80.0);
 
         // When
-        Double bmi = candidate.calculateBMI();
+        Double imc = candidate.calculateIMC();
 
         // Then
-        assertEquals(0.0, bmi);
+        assertEquals(0.0, imc);
     }
 
     @Test
-    @DisplayName("Should return 0 BMI when weight is null")
-    void testCalculateBMIWithNullWeight() {
+    @DisplayName("Should return 0 IMC when weight is null")
+    void testCalculateIMCWithNullWeight() {
         // Given
         candidate.setAltura(1.80);
         candidate.setPeso(null);
 
         // When
-        Double bmi = candidate.calculateBMI();
+        Double imc = candidate.calculateIMC();
 
         // Then
-        assertEquals(0.0, bmi);
+        assertEquals(0.0, imc);
     }
 
     @Test
@@ -89,7 +89,7 @@ class CandidateTest {
     void testIsObeseTrue() {
         // Given
         candidate.setAltura(1.70);
-        candidate.setPeso(100.0); // BMI > 30
+        candidate.setPeso(100.0); // IMC > 30
 
         // When
         Boolean isObese = candidate.isObese();
@@ -103,7 +103,7 @@ class CandidateTest {
     void testIsObeseFalse() {
         // Given
         candidate.setAltura(1.80);
-        candidate.setPeso(80.0); // BMI < 30
+        candidate.setPeso(80.0); // IMC < 30
 
         // When
         Boolean isObese = candidate.isObese();

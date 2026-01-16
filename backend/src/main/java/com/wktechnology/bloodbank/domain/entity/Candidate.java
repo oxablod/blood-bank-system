@@ -82,12 +82,12 @@ public class Candidate {
     private String tipoSanguineo;
 
     /**
-     * Calculates the BMI (Body Mass Index) for the candidate.
-     * BMI = weight / (height^2)
+     * Calculates the IMC (Body Mass Index) for the candidate.
+     * IMC = weight / (height^2)
      *
-     * @return the calculated BMI value
+     * @return the calculated IMC value
      */
-    public Double calculateBMI() {
+    public Double calculateIMC() {
         if (altura == null || altura <= 0 || peso == null || peso <= 0) {
             return 0.0;
         }
@@ -96,12 +96,12 @@ public class Candidate {
 
     /**
      * Determines if the candidate is obese.
-     * Obesity is defined as BMI > 30
+     * Obesity is defined as IMC > 30
      *
-     * @return true if BMI > 30, false otherwise
+     * @return true if IMC > 30, false otherwise
      */
     public Boolean isObese() {
-        return calculateBMI() > 30;
+        return calculateIMC() > 30;
     }
 
     /**

@@ -144,7 +144,7 @@ public class CandidateService {
                 .altura(candidate.getAltura())
                 .peso(candidate.getPeso())
                 .tipoSanguineo(candidate.getTipoSanguineo())
-                .bmi(candidate.calculateBMI())
+                .imc(candidate.calculateIMC())
                 .age(candidate.calculateAge())
                 .isObese(candidate.isObese())
                 .isEligibleToDonate(candidate.isEligibleToDonate())

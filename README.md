@@ -93,7 +93,7 @@ Frontend estará disponível em: `http://localhost:4200`
 ### Análise
 - `GET /api/v1/analysis/complete` - Análise completa
 - `GET /api/v1/analysis/candidates-by-state` - Candidatos por estado
-- `GET /api/v1/analysis/average-bmi-by-age` - IMC médio por idade
+- `GET /api/v1/analysis/average-imc-by-age` - IMC médio por idade
 - `GET /api/v1/analysis/obesity-by-gender` - Obesidade por gênero
 - `GET /api/v1/analysis/average-age-by-blood-type` - Idade média por tipo sanguíneo
 - `GET /api/v1/analysis/possible-donors-by-blood-type` - Doadores possíveis

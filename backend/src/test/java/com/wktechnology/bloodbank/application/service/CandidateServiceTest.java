@@ -244,7 +244,7 @@ class CandidateServiceTest {
 
         // Then
         assertNotNull(result);
-        assertNotNull(result.getBmi());
+        assertNotNull(result.getImc());
         assertNotNull(result.getAge());
         assertNotNull(result.getIsObese());
         assertNotNull(result.getIsEligibleToDonate());

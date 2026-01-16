@@ -14,7 +14,7 @@ import java.util.Map;
 public class AnalysisResponseDTO {
 
     private Map<String, Long> candidatesByState;
-    private Map<String, Double> averageBMIByAgeRange;
+    private Map<String, Double> averageIMCByAgeRange;
     private Double obesePercentageMale;
     private Double obesePercentageFemale;
     private Map<String, Double> averageAgeByBloodType;

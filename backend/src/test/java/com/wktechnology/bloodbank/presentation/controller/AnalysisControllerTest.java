@@ -39,9 +39,9 @@ class AnalysisControllerTest {
         candidatesByState.put("SP", 100L);
         candidatesByState.put("RJ", 50L);
 
-        Map<String, Double> averageBMIByAgeRange = new HashMap<>();
-        averageBMIByAgeRange.put("20 - 30", 24.5);
-        averageBMIByAgeRange.put("30 - 40", 25.8);
+        Map<String, Double> averageIMCByAgeRange = new HashMap<>();
+        averageIMCByAgeRange.put("20 - 30", 24.5);
+        averageIMCByAgeRange.put("30 - 40", 25.8);
 
         Map<String, Double> averageAgeByBloodType = new HashMap<>();
         averageAgeByBloodType.put("O+", 35.2);
@@ -53,7 +53,7 @@ class AnalysisControllerTest {
 
         mockAnalysisResponse = AnalysisResponseDTO.builder()
                 .candidatesByState(candidatesByState)
-                .averageBMIByAgeRange(averageBMIByAgeRange)
+                .averageIMCByAgeRange(averageIMCByAgeRange)
                 .obesePercentageMale(15.5)
                 .obesePercentageFemale(12.3)
                 .averageAgeByBloodType(averageAgeByBloodType)
@@ -74,7 +74,7 @@ class AnalysisControllerTest {
         assertEquals(HttpStatus.OK, response.getStatusCode());
         assertNotNull(response.getBody());
         assertEquals(2, response.getBody().getCandidatesByState().size());
-        assertEquals(2, response.getBody().getAverageBMIByAgeRange().size());
+        assertEquals(2, response.getBody().getAverageIMCByAgeRange().size());
     }
 
     @Test
@@ -95,15 +95,15 @@ class AnalysisControllerTest {
     }
 
     @Test
-    @DisplayName("Should get average BMI by age range")
-    void testGetAverageBMIByAgeRange() {
+    @DisplayName("Should get average IMC by age range")
+    void testGetAverageIMCByAgeRange() {
         // Given
         Map<String, Double> expectedData = new HashMap<>();
         expectedData.put("20 - 30", 24.5);
-        when(analysisService.getAverageBMIByAgeRange()).thenReturn(expectedData);
+        when(analysisService.getAverageIMCByAgeRange()).thenReturn(expectedData);
 
         // When
-        ResponseEntity<?> response = analysisController.getAverageBMIByAgeRange();
+        ResponseEntity<?> response = analysisController.getAverageIMCByAgeRange();
 
         // Then
         assertEquals(HttpStatus.OK, response.getStatusCode());

@@ -41,13 +41,13 @@ public class AnalysisController {
     }
 
     /**
-     * Get average BMI by age range.
+     * Get average IMC by age range.
      *
-     * @return map with age range as key and average BMI as value
+     * @return map with age range as key and average IMC as value
      */
-    @GetMapping("/average-bmi-by-age")
-    public ResponseEntity<?> getAverageBMIByAgeRange() {
-        return ResponseEntity.ok(analysisService.getAverageBMIByAgeRange());
+    @GetMapping("/average-imc-by-age")
+    public ResponseEntity<?> getAverageIMCByAgeRange() {
+        return ResponseEntity.ok(analysisService.getAverageIMCByAgeRange());
     }
 
     /**

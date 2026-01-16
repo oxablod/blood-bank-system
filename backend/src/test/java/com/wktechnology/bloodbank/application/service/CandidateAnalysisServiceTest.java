@@ -124,18 +124,18 @@ class CandidateAnalysisServiceTest {
     }
 
     @Test
-    @DisplayName("Should calculate average BMI by age range")
-    void testGetAverageBMIByAgeRange() {
+    @DisplayName("Should calculate average IMC by age range")
+    void testGetAverageIMCByAgeRange() {
         // Given
         when(candidateRepository.findAll()).thenReturn(mockCandidates);
 
         // When
-        Map<String, Double> result = analysisService.getAverageBMIByAgeRange();
+        Map<String, Double> result = analysisService.getAverageIMCByAgeRange();
 
         // Then
         assertNotNull(result);
         assertTrue(result.size() > 0);
-        assertTrue(result.values().stream().allMatch(bmi -> bmi > 0));
+        assertTrue(result.values().stream().allMatch(imc -> imc > 0));
     }
 
     @Test
@@ -202,7 +202,7 @@ class CandidateAnalysisServiceTest {
         // Then
         assertNotNull(result);
         assertNotNull(result.getCandidatesByState());
-        assertNotNull(result.getAverageBMIByAgeRange());
+        assertNotNull(result.getAverageIMCByAgeRange());
         assertNotNull(result.getObesePercentageMale());
         assertNotNull(result.getObesePercentageFemale());
         assertNotNull(result.getAverageAgeByBloodType());

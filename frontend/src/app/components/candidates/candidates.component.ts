@@ -169,10 +169,10 @@ export class CandidatesComponent implements OnInit {
   }
 
   obterIMC(candidato: Candidate): string {
-    if (!candidato.bmi) {
+    if (!candidato.imc) {
       const imc = candidato.peso / (candidato.altura * candidato.altura);
       return imc.toFixed(2);
     }
-    return candidato.bmi.toFixed(2);
+    return candidato.imc.toFixed(2);
   }
 }

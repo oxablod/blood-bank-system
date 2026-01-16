@@ -35,18 +35,18 @@ public class CandidateAnalysisService {
     }
 
     /**
-     * Calculate average BMI by age range.
+     * Calculate average IMC by age range.
      * Age ranges: 0-10, 11-20, 21-30, etc.
      *
-     * @return map with age range as key and average BMI as value
+     * @return map with age range as key and average IMC as value
      */
-    public Map<String, Double> getAverageBMIByAgeRange() {
+    public Map<String, Double> getAverageIMCByAgeRange() {
         List<Candidate> candidates = candidateRepository.findAll();
 
         return candidates.stream()
                 .collect(Collectors.groupingBy(
                         this::getAgeRange,
-                        Collectors.averagingDouble(Candidate::calculateBMI)
+                        Collectors.averagingDouble(Candidate::calculateIMC)
                 ))
                 .entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
@@ -165,7 +165,7 @@ public class CandidateAnalysisService {
 
         return AnalysisResponseDTO.builder()
                 .candidatesByState(getCandidatesByState())
-                .averageBMIByAgeRange(getAverageBMIByAgeRange())
+                .averageIMCByAgeRange(getAverageIMCByAgeRange())
                 .obesePercentageMale(obesityByGender.getOrDefault("Masculino", 0.0))
                 .obesePercentageFemale(obesityByGender.getOrDefault("Feminino", 0.0))
                 .averageAgeByBloodType(getAverageAgeByBloodType())
